@@ -2,13 +2,17 @@ import pygame
 import math
 import random
 import sys
+import os
 from pygame import mixer
 
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Intialize the pygame
+def asset_path(filename):
+    return os.path.join(BASE_DIR, filename)
+
 pygame.init()
-# create the screen
+
 screen = pygame.display.set_mode((800, 600))
 
 clock = pygame.time.Clock()
@@ -17,20 +21,20 @@ clock = pygame.time.Clock()
 font = pygame.font.SysFont("Arial", 18)
 
 
-# Background
-background = pygame.image.load('./bg.png')
 
-# Sound
-mixer.music.load("./background.wav")
+background = pygame.image.load(asset_path('bg.png'))
+
+
+mixer.music.load(asset_path("background.wav"))
 mixer.music.play(-1)
 
-# Caption and Icon
+
 pygame.display.set_caption("Space Invader")
-icon = pygame.image.load('./icon.PNG')
+icon = pygame.image.load(asset_path('icon.PNG'))
 pygame.display.set_icon(icon)
 
 # Player
-playerImg = pygame.image.load('./spaceship.PNG')
+playerImg = pygame.image.load(asset_path('spaceship.PNG'))
 playerX = 370
 playerY = 480
 playerX_change = 0
@@ -45,33 +49,29 @@ enemyY_change = []
 num_of_enemies = 6
 
 for i in range(num_of_enemies):
-    enemyImg.append(pygame.image.load('./ufo.png'))
+    enemyImg.append(pygame.image.load(asset_path('ufo.png')))
     enemyX.append(random.randint(0, 740))
     enemyY.append(random.randint(50, 150))
     enemyX_change.append(7)
     enemyY_change.append(40)
 
 # Bullet
-
-# Ready - You can't see the bullet on the screen
-# Fire - The bullet is currently moving
-
-bulletImg = pygame.image.load('./bullet.PNG')
+bulletImg = pygame.image.load(asset_path('bullet.PNG'))
 bulletX = 0
 bulletY = 480
 bulletX_change = 0
 bulletY_change = 60
 bullet_state = "fire"
 bulletImg = pygame.transform.scale(bulletImg,(25, 25))
-# Score
 
+#Score
 score_value = 0
 font = pygame.font.Font('freesansbold.ttf', 32)
 
 textX = 5
 testY = 5
 
-# Game Over
+#Game Over
 over_font = pygame.font.Font('freesansbold.ttf', 32)
 
 
@@ -113,13 +113,13 @@ def update_fps():
 	return fps_text
 
 
-# Game Loop
+#Game Loop
 running = True
 while running:
 
-    # RGB = Red, Green, Blue
+    
     screen.fill((0, 0, 0))
-    # Background Image
+
     screen.blit(background, (0, 0))
     screen.blit(update_fps(), (10,40))
 
@@ -130,7 +130,7 @@ while running:
             running = False
             sys.exit()
 
-        # if keystroke is pressed check whether its right or left
+
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_LEFT:
                 playerX_change = -13
@@ -138,9 +138,9 @@ while running:
                 playerX_change = 13
             if event.key == pygame.K_SPACE:
                 if bullet_state == "ready":
-                    bulletSound = mixer.Sound("./laser.WAV")
+                    bulletSound = mixer.Sound(asset_path("laser.WAV"))
                     bulletSound.play()
-                    # Get the current x cordinate of the spaceship
+                  
                     bulletX = playerX
                     fire_bullet(bulletX, bulletY)
 
@@ -155,10 +155,10 @@ while running:
         playerX = 0
     elif playerX >= 740:
         playerX = 740
-    # Enemy Movement
+    #Enemy Movement
     for i in range(num_of_enemies):
 
-        # Game Over
+        #Game Over
         if enemyY[i] > 440:
             for j in range(num_of_enemies):
                 enemyY[j] = 2000
@@ -173,10 +173,10 @@ while running:
             enemyX_change[i] = -7
             enemyY[i] += enemyY_change[i]
 
-        # Collision
+        #Collision
         collision = isCollision(enemyX[i], enemyY[i], bulletX, bulletY)
         if collision:
-            explosionSound = mixer.Sound("./explosion.WAV")
+            explosionSound = mixer.Sound(asset_path("explosion.WAV"))
             explosionSound.play()
             bulletY = 480
             bullet_state = "ready"
@@ -186,7 +186,7 @@ while running:
 
         enemy(enemyX[i], enemyY[i], i)
 
-    # Bullet Movement
+    #Bullet Movement
     if bulletY <= 0:
         bulletY = 480
         bullet_state = "ready"
