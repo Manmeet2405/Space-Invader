@@ -10,6 +10,9 @@ The player controls a spaceship and must destroy incoming UFOs using lasers whil
 
 
 
+
+
+
 \## 🎮 Features
 
 
@@ -36,6 +39,9 @@ The player controls a spaceship and must destroy incoming UFOs using lasers whil
 
 
 
+
+
+
 \## 🕹️ Controls
 
 
@@ -54,6 +60,9 @@ The player controls a spaceship and must destroy incoming UFOs using lasers whil
 
 
 
+
+
+
 \## 🛠️ Technologies Used
 
 
@@ -65,6 +74,9 @@ The player controls a spaceship and must destroy incoming UFOs using lasers whil
 \- Git
 
 \- GitHub
+
+
+
 
 
 
