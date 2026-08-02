@@ -40,24 +40,15 @@ The player controls a spaceship and must destroy incoming UFOs using lasers whil
 
 
 
-\## 🕹️ Controls
+## 🎮 Controls
 
 
 
 | Key | Action |
-
-|-----|--------|
-
-| ← | Move spaceship left |
-
-| → | Move spaceship right |
-
-| Space | Fire laser |
-
-| Close Window | Exit game |
-
-
-
+|---|---|
+| ← / A | Move Left |
+| → / D | Move Right |
+| Space | Shoot |
 
 
 
