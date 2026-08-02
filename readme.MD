@@ -35,8 +35,6 @@ The player controls a spaceship and must destroy incoming UFOs using lasers whil
 
 \- 📊 Real-time FPS display
 
-\- 💀 Game-over system
-
 
 
 
