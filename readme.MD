@@ -1,4 +1,4 @@
-\# 🚀 Space Invader
+\# 🚀 Space Invader - 2D Game
 
 
 
